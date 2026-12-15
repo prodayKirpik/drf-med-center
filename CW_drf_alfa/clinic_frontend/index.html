@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clinic — личный кабинет</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">+</span> clinic<span>.</span></a>
+    <nav id="mainNav" class="nav hidden">
+      <button class="nav-link active" data-section="home">Главная</button>
+      <button class="nav-link" data-section="doctors">Врачи</button>
+      <button class="nav-link" data-section="appointments">Мои записи</button>
+      <button class="nav-link" data-section="information">Новости</button>
+    </nav>
+    <div class="header-actions">
+      <span id="userLabel" class="user-label"></span>
+      <button id="logoutBtn" class="button button-outline hidden">Выйти</button>
+      <button id="openAuthBtn" class="button button-primary">Войти</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="authView" class="auth-layout">
+      <div class="auth-intro">
+        <p class="eyebrow">ЗДОРОВЬЕ — В ПРИОРИТЕТЕ</p>
+        <h1>Забота о здоровье<br><span>начинается здесь.</span></h1>
+        <p class="muted intro-copy">Записывайтесь к специалистам, просматривайте свои приёмы и следите за новостями клиники.</p>
+        <div class="intro-note"><span class="note-icon">✦</span><span>Удобная запись на приём<br>в несколько кликов</span></div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-switch">
+          <button class="auth-tab active" data-auth="login">Вход</button>
+          <button class="auth-tab" data-auth="register">Регистрация</button>
+        </div>
+        <form id="loginForm" class="auth-form">
+          <h2>С возвращением</h2>
+          <p class="muted">Введите данные своего аккаунта.</p>
+          <label>Имя пользователя<input name="username" autocomplete="username" required></label>
+          <label>Пароль<input name="password" type="password" autocomplete="current-password" required></label>
+          <button class="button button-primary button-wide" type="submit">Войти в аккаунт</button>
+        </form>
+        <form id="registerForm" class="auth-form hidden">
+          <h2>Создать аккаунт</h2>
+          <p class="muted">Заполните данные для регистрации.</p>
+          <label>Имя пользователя<input name="username" autocomplete="username" required></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required></label>
+          <label>Пароль<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+          <button class="button button-primary button-wide" type="submit">Зарегистрироваться</button>
+        </form>
+        <p id="authMessage" class="form-message" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="appView" class="hidden">
+      <section id="homeSection" class="page-section">
+        <div class="hero">
+          <div>
+            <p class="eyebrow">ЛИЧНЫЙ КАБИНЕТ</p>
+            <h1>Здравствуйте, <span id="welcomeName">!</span></h1>
+            <p class="hero-copy">Здесь вы можете выбрать врача и записаться на удобное время.</p>
+            <button class="button button-light" data-go="doctors">Выбрать врача <span>→</span></button>
+          </div>
+          <div class="hero-symbol">✚</div>
+        </div>
+        <div class="section-heading">
+          <div><p class="eyebrow">БЫСТРЫЙ ДОСТУП</p><h2>Что вас интересует?</h2></div>
+        </div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="doctors"><span class="quick-icon">♧</span><b>Наши врачи</b><small>Найдите специалиста</small><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-go="appointments"><span class="quick-icon">▦</span><b>Мои записи</b><small>Просмотр и отмена приёмов</small><span class="quick-arrow">↗</span></button>
+          <button class="quick-card" data-go="information"><span class="quick-icon">✧</span><b>Новости клиники</b><small>Полезная информация</small><span class="quick-arrow">↗</span></button>
+        </div>
+      </section>
+
+      <section id="doctorsSection" class="page-section hidden">
+        <div class="section-heading page-title"><div><p class="eyebrow">СПЕЦИАЛИСТЫ</p><h1>Наши врачи</h1><p class="muted">Выберите специалиста, чтобы перейти к записи.</p></div></div>
+        <div id="doctorsGrid" class="doctor-grid"></div>
+      </section>
+
+      <section id="appointmentsSection" class="page-section hidden">
+        <div class="section-heading page-title"><div><p class="eyebrow">ВАШЕ ЗДОРОВЬЕ</p><h1>Мои записи</h1><p class="muted">Ваши запланированные приёмы.</p></div></div>
+        <div id="appointmentsList" class="data-list"></div>
+      </section>
+
+      <section id="informationSection" class="page-section hidden">
+        <div class="section-heading page-title"><div><p class="eyebrow">БУДЬТЕ В КУРСЕ</p><h1>Новости клиники</h1><p class="muted">Объявления и полезная информация.</p></div></div>
+        <div id="informationList" class="news-grid"></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="bookingDialog" class="booking-dialog">
+    <form id="bookingForm" method="dialog">
+      <button type="button" id="closeBooking" class="dialog-close" aria-label="Закрыть">×</button>
+      <p class="eyebrow">ЗАПИСЬ НА ПРИЁМ</p>
+      <h2 id="bookingDoctorName">Выберите дату и время</h2>
+      <input type="hidden" name="doctor">
+      <label>Дата и время<input name="date" type="datetime-local" required></label>
+      <p class="muted tiny">Перед подтверждением убедитесь, что выбрали подходящее время.</p>
+      <button class="button button-primary button-wide" type="submit">Подтвердить запись</button>
+      <p id="bookingMessage" class="form-message" aria-live="polite"></p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <footer><span class="brand footer-brand">clinic<span>.</span></span><span>Ваше здоровье — наша забота.</span></footer>
+  <script src="app.js"></script>
+</body>
+</html>
